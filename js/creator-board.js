@@ -116,12 +116,15 @@
           <span class="m num">${day(v.date)} · ${fmt(v.views)} views · ${fmt(v.likes)} likes</span><span class="st old">${v.joined ? `Before you joined (${day(v.joined, { month: "short", day: "numeric" })})` : "Before this week"}</span></div>`).join("") : "";
       const cap = s.capped && !t.monthly ? `<p class="vnote cap"><b>${s.paid} of ${s.tagged} approved videos paid.</b> We pay up to ${MAX_PAID} videos a week. Do not spam videos for more Diamonds.</p>` : "";
       const heads = s.note ? `<p class="vnote"><b>Heads up:</b> ${esc(s.note)}</p>` : "";
+      /* remove: reason this creator will soon leave the program (shown on the row and inside it) */
+      const rmTag = s.remove ? `<span class="rm-tag"><span class="rm-h">Will be removed from the program soon</span><em>Reason: ${esc(s.remove)}</em></span>` : "";
+      const rmNote = s.remove ? `<p class="vnote rm"><b>Will be removed from the program soon.</b> Reason: ${esc(s.remove)}. Think this is a mistake? Open a ticket with your current channel link.</p>` : "";
       const gems = t.monthly ? `<b>Monthly</b>` : `<b class="num${s.diamonds ? "" : " zero"}">${DIA}${fmt(s.diamonds)}</b>${s.pending ? `<small>+${fmt(s.pending)} if approved</small>` : ""}`;
-      return `<details class="row"><summary>
-          <span class="who">${img(s.avatar)}<span class="who-t"><b>${esc(s.discord)}</b>${s.link ? `<span class="chans"><a href="${esc(s.link)}" target="_blank" rel="noopener"><span class="hd">${esc(s.profile)}</span><span class="pl ${plat.toLowerCase()}">${plat}</span></a>${extra}</span>` : `<span class="nolink">No channel link yet</span>`}</span></span>
+      return `<details class="row${s.remove ? " remove" : ""}"><summary>
+          <span class="who">${img(s.avatar)}<span class="who-t"><b>${esc(s.discord)}</b>${rmTag}${s.link ? `<span class="chans"><a href="${esc(s.link)}" target="_blank" rel="noopener"><span class="hd">${esc(s.profile)}</span><span class="pl ${plat.toLowerCase()}">${plat}</span></a>${extra}</span>` : `<span class="nolink">No channel link yet</span>`}</span></span>
           <span class="cnt"><b class="num${s.posted ? "" : " zero"}">${s.posted}</b></span>
           <span class="gems">${gems}</span>${chev}</summary>
-        <div class="vlist">${cap}${heads}${vids}${older}</div></details>`;
+        <div class="vlist">${rmNote}${cap}${heads}${vids}${older}</div></details>`;
     }).join("");
     return `<article class="tier ${t.cls}">
       <div class="thead">

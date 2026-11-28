@@ -231,6 +231,15 @@ section { padding-block: clamp(56px, 8vw, 96px); }
 .vitem .m { font-size: 13px; color: var(--text-2); white-space: nowrap; }
 .vnote { font-size: 14px; color: var(--text-2); padding: 0 4px; }
 .vnote.cap { background: #fff3c4; border: 2px dashed var(--outline); border-radius: 12px; padding: 8px 12px; color: var(--text); }
+/* creators who will soon be removed from the program */
+.row.remove { background: #fff6f3; }
+.row.remove > summary:hover { background: #ffece6; }
+.rm-tag { display: block; margin: 2px 0 4px; font-size: 12.5px; line-height: 1.35; }
+.rm-h { display: inline-flex; align-items: center; gap: 6px; color: #b8321f; font-weight: 700; }
+.rm-h::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d93a26; flex: none; }
+.rm-tag em { display: block; font-style: normal; font-weight: 600; color: #7a4a3a; padding-left: 13px; }
+.vnote.rm { background: #fff3f0; color: var(--text); border-left: 4px solid #d93a26; border-radius: 8px; padding: 9px 12px; font-weight: 600; }
+.vnote.rm b { color: #b8321f; }
 .vold-h { font-weight: 700; font-size: 13px; color: var(--text-2); margin: 6px 4px 0; text-transform: uppercase; letter-spacing: .04em; }
 .vitem.old { opacity: .82; }
 .empty-tier { padding: 20px clamp(14px, 2.4vw, 24px); background: var(--surface); border-top: var(--line) solid var(--outline); color: var(--text-2); font-weight: 700; }
