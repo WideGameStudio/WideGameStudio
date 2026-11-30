@@ -67,7 +67,7 @@
         <div class="pd-stat"><b class="num">${stats.filter(s => s.posted).length}</b><small>creators posted</small></div>
         <div class="pd-stat wide"><b class="num">${DIA}<span>${fmt(totalDia)}</span></b><small>Diamonds going out ${day(DATA.payday, { weekday: "long" })}${totalPend ? ` · +${fmt(totalPend)} if Reviewers approve the waiting videos` : " · all tagged videos approved"}</small></div>
       </div>
-      <div class="pd-k pd-note">Videos posted ${day(DATA.weekStart, { month: "short", day: "numeric" })} – ${day(DATA.payday, { month: "short", day: "numeric" })} count. This page updates every Saturday, Diamonds go out every Sunday. New members: videos count from the day you joined.${DATA.maxPaid ? ` Up to ${DATA.maxPaid} paid videos a week, no spam.` : ""}</div>`;
+      <div class="pd-k pd-note">Videos posted ${day(DATA.weekStart, { month: "short", day: "numeric" })} – ${day(DATA.payday, { month: "short", day: "numeric" })} count. This page updates every Saturday, Diamonds go out every Sunday.${DATA.maxPaid ? ` Up to ${DATA.maxPaid} paid videos a week, no spam.` : ""}</div>`;
   })();
 
   /* this week's counting dates, shown above the schedule */
@@ -139,24 +139,26 @@
   }).join("");
 
   /* tier up. Bait -> Angler: Catch Points from approved videos (striped bar for waiting ones) or the views shortcut.
-     Angler -> Captain (changed 22 Nov 2026, against spam): at least 10 videos AND one of the view goals. */
+     Angler -> Captain: reach ONE of the view goals with this week's approved videos (no video-count requirement). */
   const NEXT = {
     Bait: { to: "Angler", points: 5, short: { n: 2, views: 2000 }, shortText: "2 videos with 2,000+ views", ok: "1 Reviewer says OK" },
-    Angler: { to: "Captain", videos: 10, goals: [{ n: 6, views: 5000 }, { n: 2, views: 15000 }, { n: 1, views: 30000 }] /* easy -> hard */, ok: "2 Reviewers say OK" }
+    Angler: { to: "Captain", goals: [{ n: 6, views: 5000 }, { n: 2, views: 15000 }, { n: 1, views: 30000 }] /* easy -> hard */, ok: "2 Reviewers say OK" }
   };
   const pts = v => v.idea ? 2 : 1;
   const goalTxt = g => `${g.n} video${g.n > 1 ? "s" : ""} with ${fmt(g.views)}+ views${g.n > 1 ? " each" : ""}`;
   $("#tu-rules").innerHTML = Object.entries(NEXT).map(([from, r]) => `<span class="tu-rule${r.goals ? " new" : ""}">${img(DATA.tiers[from].icon)}<span><b>${from} → ${r.to}:</b> ${r.goals
-    ? `post at least <b>${r.videos} videos</b>, and reach one of these: ${r.goals.map(goalTxt).join(", or ")}`
+    ? `reach one of these view goals within one week: ${r.goals.map(goalTxt).join(", or ")}`
     : `${r.points} Catch Points, or ${r.shortText}`}</span></span>`).join("");
   const climbers = stats.filter(s => NEXT[s.tier]).map(s => {
     const r = NEXT[s.tier];
     const okV = [...s.vids, ...DATA.history.filter(v => v.creator === s.name)].filter(v => v.status === "ok"), waitV = s.vids.filter(v => v.status === "wait");
     const have = okV.reduce((a, v) => a + pts(v), 0) + (s.pointsBefore || 0), maybe = waitV.reduce((a, v) => a + pts(v), 0);
     if (r.goals) {
-      const nv = okV.length, goals = r.goals.map(g => ({ ...g, got: okV.filter(v => v.views >= g.views).length }));
-      const hit = goals.some(g => g.got >= g.n), ready = nv >= r.videos && hit;
-      return { ...s, r, have: nv, maybe: waitV.length, goals, hit, ready, pct: Math.min(1, nv / r.videos), pctMaybe: Math.min(1, (nv + waitV.length) / r.videos) };
+      /* view goals only count this week's approved videos (not history) */
+      const weekV = s.vids.filter(v => v.status === "ok");
+      const nv = weekV.length, goals = r.goals.map(g => ({ ...g, got: weekV.filter(v => v.views >= g.views).length }));
+      const hit = goals.some(g => g.got >= g.n), best = Math.max(...goals.map(g => Math.min(1, g.got / g.n)));
+      return { ...s, r, have: nv, maybe: waitV.length, goals, hit, ready: hit, pct: best, pctMaybe: best };
     }
     const big = okV.filter(v => v.views >= r.short.views).length;
     const ready = have >= r.points || big >= r.short.n;
@@ -168,9 +170,9 @@
         <div class="gc-name"><b>${esc(c.discord)}</b><span>${esc(c.profile)} · ${platOf(c.link)}</span>
           <span class="gc-path"><i>${img(DATA.tiers[c.tier].icon)}</i>${c.tier}<em aria-hidden="true">›</em><i>${img(DATA.tiers[c.r.to].icon)}</i>${c.r.to}</span></div></div>
       ${c.ready ? `<span class="gc-ready">Ready to tier up! ${c.r.ok} · moves up on Wednesday</span>` : ""}
-      <div class="meter"><div class="meter-l"><span>${c.r.goals ? "Videos posted" : "Catch Points"}</span><span><b class="num">${c.have}</b> / ${c.r.goals ? c.r.videos : c.r.points}</span></div>
-        <div class="bar"><span class="ghost" style="width:${(c.pctMaybe * 100).toFixed(1)}%"></span><span class="fill" data-w="${(c.pct * 100).toFixed(1)}" style="width:0"></span></div></div>
-      ${c.r.goals ? `<p class="gc-note">${c.have >= c.r.videos ? `${c.r.videos} videos done!` : `${c.r.videos - c.have} more video${c.r.videos - c.have > 1 ? "s" : ""} to go.`} ${c.hit ? "<b>View goal reached!</b>" : "And reach one view goal:"}</p>
+      ${c.r.goals ? "" : `<div class="meter"><div class="meter-l"><span>Catch Points</span><span><b class="num">${c.have}</b> / ${c.r.points}</span></div>
+        <div class="bar"><span class="ghost" style="width:${(c.pctMaybe * 100).toFixed(1)}%"></span><span class="fill" data-w="${(c.pct * 100).toFixed(1)}" style="width:0"></span></div></div>`}
+      ${c.r.goals ? `<p class="gc-note">${c.hit ? "<b>View goal reached!</b>" : "Reach one view goal with this week's videos to become Captain:"}</p>
       <ul class="gc-goals">${c.goals.map(g => `<li class="${g.got >= g.n ? "done" : ""}"><b class="num">${Math.min(g.got, g.n)} / ${g.n}</b> video${g.n > 1 ? "s" : ""} with ${fmt(g.views)}+ views</li>`).join("")}</ul>`
       : `<p class="gc-note">${c.maybe ? `<b>+${c.maybe}</b> more if the waiting videos get approved. ` : ""}${c.ready ? "" : `${Math.max(0, c.r.points - c.have)} to go.`} Shortcut: ${c.big} of ${c.r.short.n} videos with ${fmt(c.r.short.views)}+ views.</p>`}
     </article>`).join("") : `<p class="tu-empty">No Catch Points yet this round. Post your first approved video to start climbing!</p>`;
