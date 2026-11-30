@@ -23,7 +23,8 @@
   const platOf = link => link.includes("tiktok") ? "TikTok" : "YouTube";
 
   const stats = DATA.creators.map(c => {
-    const t = DATA.tiers[c.tier], vids = DATA.videos.filter(v => v.creator === c.name);
+    /* paidTier: someone who just moved up still gets this week's Diamonds at their old tier's rate */
+    const t = DATA.tiers[c.paidTier || c.tier], vids = DATA.videos.filter(v => v.creator === c.name);
     const ok = vids.filter(v => v.status === "ok").length, wait = vids.filter(v => v.status === "wait").length;
     const older = DATA.earlier.filter(v => v.creator === c.name).sort((a, b) => b.date.localeCompare(a.date));
     /* only MAX_PAID videos a week are paid: approved ones first, then waiting ones fill what's left */

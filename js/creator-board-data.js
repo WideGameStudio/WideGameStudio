@@ -7,6 +7,7 @@
        since: optional join date (YYYY-MM-DD) for someone who joined mid-week; only their videos from that day on count.
        note: optional "Heads up" line shown in the creator's video list.
        remove: optional reason; marks the creator as "Will be removed from the program soon".
+       paidTier: optional; pays this week's Diamonds at this tier's rate (someone who just moved up).
    - videos: one row per FISH ME! video found this week.
        status: "ok" = Approved, "wait" = Waiting for a Reviewer, "bad" = Missing #FISHME
        idea: the Idea Board number if the caption tags one (worth 2 Catch Points instead of 1)
@@ -19,7 +20,7 @@ const DATA = {
   weekStart: "2026-11-22",
   maxPaid: 5, /* paid videos per creator per week, no spam */
   payday: "2026-11-29",
-  checked: "2026-11-28",
+  checked: "2026-11-29",
   tiers: {
     Bait:    {cls:"t1", level:"Tier 1", icon:"img/creator-crew/icon-hook.webp",    rate:120,   unit:"per approved video"},
     Angler:  {cls:"t2", level:"Tier 2", icon:"img/creator-crew/icon-runner.webp",  rate:320,   unit:"per approved video"},
@@ -29,7 +30,7 @@ const DATA = {
   creators: [
     {name:"Mreggy3", discord:"Mreggy3", tier:"Angler", link:"https://www.tiktok.com/@mreggy3", handle:"mreggy3", profile:"Mr.Eggy🥚", avatar:"img/creator-board/avatars/mreggy3.webp"},
     {name:"ryano82", discord:"ryano82", tier:"Angler", link:"https://www.youtube.com/@rbrb-ie", handle:"RBRB-ie", profile:"RBRBVR", avatar:"img/creator-board/avatars/rbrb-ie.webp"},
-    {name:"gxuv.", discord:"gxuv.", tier:"Angler", link:"https://www.tiktok.com/@xkaified", handle:"xkaified", profile:"ZenTRO", avatar:"img/creator-board/avatars/xkaified.webp", remove:"TikTok account @xkaified can't be found"},
+    {name:"gxuv.", discord:"gxuv.", tier:"Angler", link:"https://www.tiktok.com/@zentrofr", handle:"zentrofr", profile:"ZenTRO", avatar:"img/creator-board/avatars/zentrofr.webp"},
     {name:"Bam Am", discord:"Bam Am", tier:"Angler", link:"https://www.youtube.com/@Bamam999", handle:"Bamam999", profile:"Bam am", avatar:"img/creator-board/avatars/bamam999.webp", remove:"No FISH ME! videos posted since joining"},
     {name:"blockbuildere", discord:"blockbuildere", tier:"Angler", link:"https://www.youtube.com/@BlockBuilderE", handle:"BlockBuilderE", profile:"BlockBuilderE Gaming", avatar:"img/creator-board/avatars/blockbuildere.webp", remove:"No FISH ME! videos posted since joining"},
     {name:"RedRiptide", discord:"RedRiptide", tier:"Angler", link:"https://www.youtube.com/@RedRiptide", handle:"RedRiptide", profile:"Red Riptide", avatar:"img/creator-board/avatars/redriptide.webp"},
@@ -37,13 +38,13 @@ const DATA = {
     {name:"frogvr5414", discord:"frogvr5414", tier:"Bait", link:"https://www.youtube.com/@plurpiz15", handle:"Plurpiz15", profile:"Plurpiz15", avatar:"img/creator-board/avatars/plurpiz15.webp"},
     {name:"Slingezy", discord:"Slingezy", tier:"Bait", link:"https://www.youtube.com/@slingezy", handle:"Slingezy", profile:"Slingezy", avatar:"img/creator-board/avatars/slingezy.webp"},
     {name:"ametrinevr", discord:"ametrinevr", tier:"Bait", link:"https://www.youtube.com/@ametrinevr", handle:"AmetrineVR", profile:"Ametrine", avatar:"img/creator-board/avatars/ametrinevr.webp", remove:"No FISH ME! videos posted since joining"},
-    {name:"Thegamermevr3", discord:"Thegamermevr3", tier:"Bait", link:"https://www.youtube.com/@thegamermevr", handle:"Thegamermevr", profile:"GamerGT", avatar:"img/creator-board/avatars/thegamermevr.webp"},
+    {name:"Thegamermevr3", discord:"Thegamermevr3", tier:"Angler", paidTier:"Bait", link:"https://www.youtube.com/@thegamermevr", handle:"Thegamermevr", profile:"GamerGT", avatar:"img/creator-board/avatars/thegamermevr.webp"},
     {name:"poopy6969", discord:"poopy6969", tier:"Bait", link:"https://www.tiktok.com/@69zzz675", handle:"69zzz675", profile:"🤨🥱", avatar:"img/creator-board/avatars/69zzz675.webp", remove:"TikTok account @69zzz675 can't be found"},
     {name:"turtle_man32", discord:"turtle_man32", tier:"Bait", link:"https://www.youtube.com/@buter__VR111", handle:"buter__VR111", profile:"buter__vr", avatar:"img/creator-board/avatars/buter__vr111.webp"},
     {name:"dustin73245256357", discord:"dustin73245256357", tier:"Angler", link:"https://www.youtube.com/@shiestygangsters", handle:"shiestygangsters", profile:"shiesty gangsters", avatar:"img/creator-board/avatars/shiestygangsters.webp"},
     {name:"Bentley130667", discord:"Bentley130667", tier:"Bait", link:"https://www.tiktok.com/@bentley5766", handle:"bentley5766", profile:"Bentley", avatar:"img/creator-board/avatars/bentley5766.webp"},
     {name:"Ilovegtag0742", discord:"Ilovegtag0742", tier:"Angler", link:"https://www.youtube.com/@blueboiivr", handle:"blueboiivr", profile:"blueboiivr and miguel", avatar:"img/creator-board/avatars/blueboiivr.webp"},
-    {name:"ryder_71818", discord:"ryder_71818", tier:"Bait", link:"https://www.youtube.com/@ryder718.18", handle:"Ryder718.18", profile:"Ryder718", avatar:"img/creator-board/avatars/ryder718-18.webp"},
+    {name:"ryder_71818", discord:"ryder_71818", tier:"Angler", paidTier:"Bait", link:"https://www.youtube.com/@ryder718.18", handle:"Ryder718.18", profile:"Ryder718", avatar:"img/creator-board/avatars/ryder718-18.webp"},
     {name:"WafflePlopVR", discord:"WafflePlopVR", tier:"Angler", link:"https://www.youtube.com/@waffleplopvr", handle:"WafflePlopVR", profile:"WafflePlopVR", avatar:"img/creator-board/avatars/waffleplopvr.webp"},
     {name:"swishylava", discord:"swishylava", tier:"Bait", link:"https://www.youtube.com/@tamvibesvr", handle:"TAMVibesVR", profile:"Vibes gd", avatar:"img/creator-board/avatars/tamvibesvr.webp"},
     {name:"official_fishyvr", discord:"official_fishyvr", tier:"Bait", link:"https://www.tiktok.com/@official_fishyvr", handle:"official_fishyvr", profile:"FishyVr", avatar:"img/creator-board/avatars/official_fishyvr.webp"},
@@ -62,7 +63,7 @@ const DATA = {
     {name:"ic3y7_02488", discord:"ic3y7_02488", tier:"Angler", link:"https://www.tiktok.com/@itzolive77", handle:"itzolive77", profile:"🪐OliveOrbit🛸", avatar:"img/creator-board/avatars/new-ic3y7_02488.webp"},
     {name:"tdb_kylie", discord:"tdb_kylie", tier:"Angler", link:"https://www.youtube.com/@BreaddddCasts", handle:"BreaddddCasts", profile:"Breadddd Casts", avatar:"img/creator-board/avatars/new-tdb_kylie.webp"},
     {name:"Mikmik", discord:"Mikmik", tier:"Bait", link:"https://www.tiktok.com/@mik87486", handle:"mik87486", profile:"mik", avatar:"img/creator-board/avatars/new-mikmik.webp"},
-    {name:"FireLite1000", discord:"FireLite1000", tier:"Bait", link:"https://www.tiktok.com/@brodie.contreras3", handle:"brodie.contreras3", profile:"🦃🥝FireLite1000🥝🦃", avatar:"img/creator-board/avatars/new-firelite1000.webp"},
+    {name:"FireLite1000", discord:"FireLite1000", tier:"Angler", paidTier:"Bait", link:"https://www.tiktok.com/@brodie.contreras3", handle:"brodie.contreras3", profile:"🦃🥝FireLite1000🥝🦃", avatar:"img/creator-board/avatars/new-firelite1000.webp"},
     {name:"johnnycash0927_50130", discord:"johnnycash0927_50130", tier:"Bait", link:"https://www.youtube.com/@MrGurtyVR", handle:"MrGurtyVR", profile:"MrGurtyVR", avatar:"img/creator-board/avatars/new-johnnycash0927_50130.webp"},
     {name:"Koolkidvr", discord:"Koolkidvr", tier:"Bait", link:"https://www.youtube.com/@cmc2226", handle:"cmc2226", profile:"Coolkid", avatar:"img/creator-board/avatars/new-koolkidvr.webp"},
     {name:"Zoople", discord:"Zoople", tier:"Angler", link:"https://www.tiktok.com/@bingbongfm", handle:"bingbongfm", profile:"BingbongFM", avatar:"img/creator-board/avatars/new-zoople.webp"},
@@ -93,9 +94,9 @@ const DATA = {
     {name:"spring_rolls10", discord:"spring_rolls10", tier:"Bait", link:"https://www.tiktok.com/@springrollspro", handle:"springrollspro", profile:"spring rolls", since:"2026-11-25", avatar:"img/creator-board/avatars/new-spring-rolls10.webp"},
     {name:"gfhfjjfjfugigig", discord:"gfhfjjfjfugigig", tier:"Bait", link:"https://www.youtube.com/@MiniTplaysVr", handle:"MiniTplaysVr", profile:"MiniTplaysVr", since:"2026-11-25", avatar:"img/creator-board/avatars/new-gfhfjjfjfugigig.webp"},
     {name:"IDWC | ChrisVR", discord:"IDWC | ChrisVR", tier:"Bait", link:"https://www.youtube.com/@OfficialChrisVR", handle:"OfficialChrisVR", profile:"OfficialChrisVR", since:"2026-11-25", avatar:"img/creator-board/avatars/new-idwc-chrisvr.webp"},
-    {name:"THATSBEUTIFALKATIE", discord:"THATSBEUTIFALKATIE", tier:"Bait", link:"https://www.tiktok.com/@wild_vr", handle:"wild_vr", profile:"WILD_VR", since:"2026-11-25", avatar:"img/creator-board/avatars/new-thatsbeutifalkatie.webp"},
+    {name:"THATSBEUTIFALKATIE", discord:"THATSBEUTIFALKATIE", tier:"Angler", paidTier:"Bait", link:"https://www.tiktok.com/@wild_vr", handle:"wild_vr", profile:"WILD_VR", since:"2026-11-25", avatar:"img/creator-board/avatars/new-thatsbeutifalkatie.webp"},
     {name:"goofyfish1", discord:"goofyfish1", tier:"Bait", link:"https://www.tiktok.com/@goofyfish14", handle:"goofyfish14", profile:"Goofyfish", since:"2026-11-25", avatar:"img/creator-board/avatars/new-goofyfish1.webp"},
-    {name:"Sleezy_STXCK", discord:"Sleezy_STXCK", tier:"Bait", link:"https://www.youtube.com/@Sleezy_STXCKS", handle:"Sleezy_STXCKS", profile:"Sleezy_STXCKS", since:"2026-11-25", avatar:"img/creator-board/avatars/new-sleezy-stxck.webp"},
+    {name:"Sleezy_STXCK", discord:"Sleezy_STXCK", tier:"Angler", paidTier:"Bait", link:"https://www.youtube.com/@Sleezy_STXCKS", handle:"Sleezy_STXCKS", profile:"Sleezy_STXCKS", since:"2026-11-25", avatar:"img/creator-board/avatars/new-sleezy-stxck.webp"},
     {name:"The virtual Dom", discord:"The virtual Dom", tier:"Bait", link:"https://www.youtube.com/@ThevirtualDom", handle:"ThevirtualDom", profile:"The virtual Dom", since:"2026-11-25", avatar:"img/creator-board/avatars/new-the-virtual-dom.webp"},
     {name:"That dog on vr", discord:"That dog on vr", tier:"Bait", link:"https://www.youtube.com/@That_dog_on_vr", handle:"That_dog_on_vr", profile:"That dog on vr", since:"2026-11-25", avatar:"img/creator-board/avatars/new-that-dog-on-vr.webp"},
     {name:"breadvr0422", discord:"breadvr0422", tier:"Bait", link:"https://www.tiktok.com/@bobbyfishme", handle:"bobbyfishme", profile:"bobby fish me", since:"2026-11-25", avatar:"img/creator-board/avatars/new-breadvr0422.webp"},
@@ -255,7 +256,10 @@ const DATA = {
     {creator:"tbbvr", platform:"YouTube", url:"https://www.youtube.com/watch?v=iJTkF8gs08A", title:"Fish Me ADMIN ABUSE live!!!!!", date:"2026-11-22", views:36, likes:2, status:"ok"},
     {creator:"Brady08863", platform:"YouTube", url:"https://www.youtube.com/shorts/9YtAV8o1Df4", title:"whats the best gun", date:"2026-11-22", views:36, likes:0, status:"ok"},
     {creator:"60v.sor", platform:"TikTok", url:"https://www.tiktok.com/@60v.sor/video/7711003397570186510", title:"Fish me Trickshots", date:"2026-11-22", views:11200, likes:182, status:"ok"},
-    {creator:"60v.sor", platform:"TikTok", url:"https://www.tiktok.com/@60v.sor/video/7711228453466426637", title:"My friend is a new FM CC", date:"2026-11-22", views:562, likes:15, status:"ok"}
+    {creator:"60v.sor", platform:"TikTok", url:"https://www.tiktok.com/@60v.sor/video/7711228453466426637", title:"My friend is a new FM CC", date:"2026-11-22", views:562, likes:15, status:"ok"},
+    {creator:"gxuv.", platform:"TikTok", url:"https://www.tiktok.com/@zentrofr/video/7713628554335980822", title:"This Vr GAME Just *LAUNCHED!*", date:"2026-11-29", views:224, likes:2, status:"ok"},
+    {creator:"gxuv.", platform:"TikTok", url:"https://www.tiktok.com/@zentrofr/video/7711104338365664534", title:"MY FISH CATCH OF THE DAY!!", date:"2026-11-22", views:283, likes:1, status:"ok"},
+    {creator:"gxuv.", platform:"TikTok", url:"https://www.tiktok.com/@zentrofr/video/7711057354556525846", title:"New Fish Me VR *ISLAND*?", date:"2026-11-22", views:241, likes:1, status:"ok"}
   ],
   /* FISH ME! videos posted before this week (shown, not counted) */
   earlier: [],
