@@ -65,7 +65,7 @@
       <div class="pd-stats">
         <div class="pd-stat"><b class="num">${DATA.videos.length}</b><small>FISH ME! videos this week</small></div>
         <div class="pd-stat"><b class="num">${stats.filter(s => s.posted).length}</b><small>creators posted</small></div>
-        <div class="pd-stat wide"><b class="num">${DIA}<span>${fmt(totalDia)}</span></b><small>Diamonds going out ${day(DATA.payday, { weekday: "long" })}${totalPend ? ` · +${fmt(totalPend)} if Reviewers approve the waiting videos` : " · all tagged videos approved"}</small></div>
+        ${DATA.gemNote ? `<div class="pd-stat wide gemnote"><span class="gn-ic" aria-hidden="true">💎</span><small>${esc(DATA.gemNote)}</small></div>` : `<div class="pd-stat wide"><b class="num">${DIA}<span>${fmt(totalDia)}</span></b><small>Diamonds going out ${day(DATA.payday, { weekday: "long" })}${totalPend ? ` · +${fmt(totalPend)} if Reviewers approve the waiting videos` : " · all tagged videos approved"}</small></div>`}
       </div>
       <div class="pd-k pd-note">Videos posted ${day(DATA.weekStart, { month: "short", day: "numeric" })} – ${day(DATA.payday, { month: "short", day: "numeric" })} count. This page updates every Saturday, Diamonds go out every Sunday.${DATA.maxPaid ? ` Up to ${DATA.maxPaid} paid videos a week, no spam.` : ""}</div>`;
   })();
@@ -102,8 +102,10 @@
 
   /* the crew, tier by tier */
   const chev = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="#4a2b16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  /* gemNote: while set, every Diamond amount is hidden and the note shows instead */
+  if (DATA.gemNote) $("#tiers-title").textContent = "The crew by tier";
   $("#tiers").innerHTML = Object.entries(DATA.tiers).map(([name, t]) => {
-    const list = stats.filter(s => s.tier === name).sort((a, b) => b.diamonds - a.diamonds || b.pending - a.pending || b.posted - a.posted || a.name.localeCompare(b.name));
+    const list = stats.filter(s => s.tier === name).sort((a, b) => (DATA.gemNote ? 0 : b.diamonds - a.diamonds) || b.pending - a.pending || b.posted - a.posted || a.name.localeCompare(b.name));
     const rows = list.map(s => {
       const plat = platOf(s.link);
       const extra = (s.extra || []).map(u => { const p = platOf(u); return `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(s.profile || s.discord)} on ${p}"><span class="pl ${p.toLowerCase()}">${p}</span></a>`; }).join("");
@@ -111,18 +113,18 @@
           <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>
           <span class="m num">${day(v.date)} · ${fmt(v.views)} views · ${fmt(v.likes)} likes</span>${chip(v.status)}</div>
           ${v.note ? `<p class="vnote">${esc(v.note)}</p>` : ""}`).join("")
-        : (DATA.zeroWhy && DATA.zeroWhy[s.name] ? "" : `<p class="vnote">No FISH ME! videos found this week yet. Post one before Saturday!</p>`);
+        : (!DATA.gemNote && DATA.zeroWhy && DATA.zeroWhy[s.name] ? "" : `<p class="vnote">No FISH ME! videos found this week yet. Post one before Saturday!</p>`);
       const older = s.older.length ? `<p class="vold-h">Earlier FISH ME! videos · not counted this week</p>` + s.older.map(v => `<div class="vitem old"><span class="pf">${v.platform === "YouTube" ? "YT" : "TT"}</span>
           <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>
           <span class="m num">${day(v.date)} · ${fmt(v.views)} views · ${fmt(v.likes)} likes</span><span class="st old">${v.joined ? `Before you joined (${day(v.joined, { month: "short", day: "numeric" })})` : "Before this week"}</span></div>`).join("") : "";
-      const cap = s.capped && !t.monthly ? `<p class="vnote cap"><b>${s.paid} of ${s.tagged} approved videos paid.</b> We pay up to ${MAX_PAID} videos a week. Do not spam videos for more Diamonds.</p>` : "";
+      const cap = s.capped && !t.monthly && !DATA.gemNote ? `<p class="vnote cap"><b>${s.paid} of ${s.tagged} approved videos paid.</b> We pay up to ${MAX_PAID} videos a week. Do not spam videos for more Diamonds.</p>` : "";
       const heads = s.note ? `<p class="vnote"><b>Heads up:</b> ${esc(s.note)}</p>` : "";
       /* zeroWhy: why this creator gets no Diamonds this week */
-      const why = !s.diamonds && !t.monthly && DATA.zeroWhy && DATA.zeroWhy[s.name] ? `<p class="vnote cap"><b>Why no Diamonds this week:</b> ${esc(DATA.zeroWhy[s.name])}</p>` : "";
+      const why = !DATA.gemNote && !s.diamonds && !t.monthly && DATA.zeroWhy && DATA.zeroWhy[s.name] ? `<p class="vnote cap"><b>Why no Diamonds this week:</b> ${esc(DATA.zeroWhy[s.name])}</p>` : "";
       /* remove: reason this creator will soon leave the program (shown on the row and inside it) */
       const rmTag = s.remove ? `<span class="rm-tag"><span class="rm-h">Will be removed from the program soon</span><em>Reason: ${esc(s.remove)}</em></span>` : "";
       const rmNote = s.remove ? `<p class="vnote rm"><b>Will be removed from the program soon.</b> Reason: ${esc(s.remove)}. Think this is a mistake? Open a ticket with your current channel link.</p>` : "";
-      const gems = t.monthly ? `<b>Monthly</b>` : `<b class="num${s.diamonds ? "" : " zero"}">${DIA}${fmt(s.diamonds)}</b>${s.pending ? `<small>+${fmt(s.pending)} if approved</small>` : ""}`;
+      const gems = DATA.gemNote ? "" : t.monthly ? `<b>Monthly</b>` : `<b class="num${s.diamonds ? "" : " zero"}">${DIA}${fmt(s.diamonds)}</b>${s.pending ? `<small>+${fmt(s.pending)} if approved</small>` : ""}`;
       return `<details class="row${s.remove ? " remove" : ""}"><summary>
           <span class="who">${img(s.avatar)}<span class="who-t"><b>${esc(s.discord)}</b>${rmTag}${s.link ? `<span class="chans"><a href="${esc(s.link)}" target="_blank" rel="noopener"><span class="hd">${esc(s.profile)}</span><span class="pl ${plat.toLowerCase()}">${plat}</span></a>${extra}</span>` : `<span class="nolink">No channel link yet</span>`}</span></span>
           <span class="cnt"><b class="num${s.posted ? "" : " zero"}">${s.posted}</b></span>
@@ -135,7 +137,8 @@
         <div class="tid"><span class="tnum">${t.level} · ${list.length} creator${list.length === 1 ? "" : "s"}</span><h3>${name}</h3></div>
         <div class="trate"><span class="amt num">${DIA}${fmt(t.rate)}</span><small>${t.unit}</small></div>
       </div>
-      ${list.length ? `<div class="roster"><div class="cols"><span>Creator</span><span>Videos this week</span><span>Sunday Diamonds</span><span></span></div>${rows}</div>`
+      ${DATA.gemNote && list.length ? `<p class="tier-gemnote">💎 ${esc(DATA.gemNote)}</p>` : ""}
+      ${list.length ? `<div class="roster"><div class="cols"><span>Creator</span><span>Videos this week</span><span>${DATA.gemNote ? "" : "Sunday Diamonds"}</span><span></span></div>${rows}</div>`
         : `<p class="empty-tier">No ${name}s yet. Keep posting and you could be the first!</p>`}
     </article>`;
   }).join("");
