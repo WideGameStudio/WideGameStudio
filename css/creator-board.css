@@ -243,6 +243,13 @@ section { padding-block: clamp(56px, 8vw, 96px); }
 .rm-h::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d93a26; flex: none; }
 .rm-tag em { display: block; font-style: normal; font-weight: 600; color: #7a4a3a; padding-left: 13px; }
 .vnote.rm { background: #fff3f0; color: var(--text); border-left: 4px solid #d93a26; border-radius: 8px; padding: 9px 12px; font-weight: 600; }
+.up-tag { display: inline-block; margin: 2px 0 4px; font-size: 12.5px; line-height: 1.35; font-weight: 800; color: #1d6b2a; background: #dff5d8; border: 2px solid #34b249; border-radius: 999px; padding: 1px 9px; }
+.nt-tag { display: block; width: fit-content; margin: 3px 0 4px; font-size: 12px; line-height: 1.3; font-weight: 800; border-radius: 8px; padding: 2px 8px; border: 2px solid; }
+.nt-tag.gone { color: #9b2414; background: #ffe9e4; border-color: #d93a26; }
+.nt-tag.never { color: #8a4a00; background: #ffecd2; border-color: #ff7a1f; }
+.nt-tag.noweek { color: #3b4a5a; background: #e8eef5; border-color: #8aa1b8; }
+.nt-tag.tags { color: #6b5200; background: #fff3c4; border-color: #e0b400; }
+.vnote.nt { background: #f6f9fc; border-left: 4px solid #8aa1b8; border-radius: 8px; padding: 8px 12px; color: var(--text); }
 .vnote.rm b { color: #b8321f; }
 .vold-h { font-weight: 700; font-size: 13px; color: var(--text-2); margin: 6px 4px 0; text-transform: uppercase; letter-spacing: .04em; }
 .vitem.old { opacity: .82; }
